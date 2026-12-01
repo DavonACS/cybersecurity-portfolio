@@ -63,3 +63,51 @@ All security testing is conducted on my own devices, personal labs, or systems f
 
 ### Local Website
 ![My Cybersecurity Lab](./03-local-website.jpg)
+Lab 2: Nmap Basics and HTTP Inspection
+
+Objective
+
+Learn basic network scanning, port identification, service detection, and HTTP inspection in a controlled Linux environment using Android and Ubuntu through UserLAnd.
+
+Tools Used
+
+- Nmap
+- curl
+- Python HTTP Server
+- Ubuntu Linux (UserLAnd)
+
+Lab Activities
+
+1. Verified Nmap installation.
+2. Scanned localhost on port 8080.
+3. Observed the port in a closed state.
+4. Started a local Python HTTP server on port 8080.
+5. Re-scanned and confirmed the port was open.
+6. Used Nmap service detection to identify the HTTP service.
+7. Used curl to inspect HTTP response headers.
+8. Retrieved the webpage content.
+
+Findings
+
+- TCP port 8080 was closed when no server was running.
+- TCP port 8080 became open after starting the Python HTTP server.
+- Nmap identified the service as Python SimpleHTTPServer.
+- The HTTP response returned status code 200 OK.
+- The Server header disclosed Python and server version information.
+- The webpage returned the text "My first cybersecurity lab."
+
+What I Learned
+
+- Open ports indicate services listening for network connections.
+- Nmap can identify ports and attempt to identify services.
+- HTTP response headers contain useful information about web servers.
+- curl can retrieve HTTP headers and webpage content.
+- Services should only be scanned when authorized.
+
+Scope and Safety
+
+All testing was performed against my own localhost environment (127.0.0.1). No unauthorized systems were scanned.
+
+Conclusion
+
+Successfully completed basic network reconnaissance and HTTP inspection in a controlled local lab environment.
