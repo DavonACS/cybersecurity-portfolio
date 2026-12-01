@@ -63,6 +63,7 @@ All security testing is conducted on my own devices, personal labs, or systems f
 
 ### Local Website
 ![My Cybersecurity Lab](./03-local-website.jpg)
+
 Lab 2: Nmap Basics and HTTP Inspection
 
 Objective
