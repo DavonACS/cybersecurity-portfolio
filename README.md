@@ -112,3 +112,12 @@ All testing was performed against my own localhost environment (127.0.0.1). No u
 Conclusion
 
 Successfully completed basic network reconnaissance and HTTP inspection in a controlled local lab environment.
+### Screenshots
+
+![Nmap Installation](lab-2-nmap-version.png)
+
+![Open Port Detection](lab-2-nmap-open-port.png)
+
+![Service Detection](lab-2-service-detection.png)
+
+![HTTP Header Inspection](lab-2-http-headers.png)
