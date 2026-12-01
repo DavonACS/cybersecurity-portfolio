@@ -56,10 +56,10 @@ All security testing is conducted on my own devices, personal labs, or systems f
 ## Project Screenshots
 
 ### Linux Lab Environment
-![Linux Lab Files](./01-linux-lab-files.png)
+![Linux Lab Files](./01-linux-lab-files.jpg)
 
 ### Python Web Server
-![Python Web Server](./02-python-web-server.png)
+![Python Web Server](./02-python-web-server.jpg)
 
 ### Local Website
-![My Cybersecurity Lab](./03-local-website.png)
+![My Cybersecurity Lab](./03-local-website.jpg)
