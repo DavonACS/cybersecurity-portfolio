@@ -114,10 +114,14 @@ Conclusion
 Successfully completed basic network reconnaissance and HTTP inspection in a controlled local lab environment.
 ### Screenshots
 
-![Nmap Installation](lab-2-nmap-version.png)
+#### 1. Nmap Installation
+![Nmap Version](https://github.com/DavonACS/cybersecurity-portfolio/blob/main/lab-2-nmap-version.png.jpg)
 
-![Open Port Detection](lab-2-nmap-open-port.png)
+#### 2. Open Port Detection
+![Open Port 8080](https://github.com/DavonACS/cybersecurity-portfolio/blob/main/lab-2-nmap-open-port.png.jpg)
 
-![Service Detection](lab-2-service-detection.png)
+#### 3. Service Detection
+![Nmap Service Detection](https://github.com/DavonACS/cybersecurity-portfolio/blob/main/lab-2-service-detection.png.jpg)
 
-![HTTP Header Inspection](lab-2-http-headers.png)
+#### 4. HTTP Header Inspection
+![HTTP Headers](https://github.com/DavonACS/cybersecurity-portfolio/blob/main/lab-2-http-headers.png.jpg)
