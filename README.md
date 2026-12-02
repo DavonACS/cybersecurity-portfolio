@@ -125,3 +125,45 @@ Successfully completed basic network reconnaissance and HTTP inspection in a con
 
 #### 4. HTTP Header Inspection
 ![HTTP Headers](https://github.com/DavonACS/cybersecurity-portfolio/blob/main/lab-2-http-headers.png.jpg)
+
+Lab 3: Linux File Permissions
+
+Objective
+
+Learn how Linux file permissions work and how to protect sensitive files from unauthorized modification.
+
+Tools Used
+
+- UserLAnd
+- Linux Bash Terminal
+
+Commands Used
+
+- "mkdir" – Created a directory for the lab.
+- "cd" – Navigated into the lab directory.
+- "pwd" – Verified the working directory.
+- "echo" – Created a file and added text.
+- "ls -l" – Checked file permissions.
+- "chmod 600 secret.txt" – Restricted file access to the owner.
+- "chmod 400 secret.txt" – Changed permissions to read-only.
+- "cat" – Viewed file contents.
+- "id" – Identified the current Linux user.
+
+What I Learned
+
+- How Linux file permissions work.
+- The difference between read and write permissions.
+- How to use chmod to secure sensitive files.
+- How to prevent unauthorized file modification.
+- How to verify file permissions using ls -l.
+
+Security Findings
+
+Successfully changed the file permissions from 600 to 400.
+
+Verified that the file remained readable while attempts to modify it were denied with a Permission denied error.
+
+This demonstrated how Linux permissions help protect sensitive information against unauthorized changes.
+
+Screenshots
+![Lab 3 Linux File Permissions](https://raw.githubusercontent.com/DavonACS/cybersecurity-portfolio/main/lab-3-linux-file-permissions.png.jpg)
