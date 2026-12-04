@@ -167,3 +167,20 @@ This demonstrated how Linux permissions help protect sensitive information again
 
 Screenshots
 ![Lab 3 Linux File Permissions](https://raw.githubusercontent.com/DavonACS/cybersecurity-portfolio/main/lab-3-linux-file-permissions.png.jpg)
+
+
+---
+
+## CYBERTRX Sample Deliverables
+
+These sample documents demonstrate CYBERTRX's approach to cybersecurity awareness and foundational security practices for small businesses.
+
+### 1. Cybersecurity Awareness Guide
+An educational guide covering phishing, password security, multi-factor authentication (MFA), and safe online practices.
+
+[View Cybersecurity Awareness Guide](sample-deliverables/CYBERTRX_Cybersecurity_Awareness_Guide.pdf)
+
+### 2. Small Business Security Checklist
+A practical checklist covering account security, device protection, backups, and incident response preparedness.
+
+[View Small Business Security Checklist](sample-deliverables/CYBERTRX_Small_Business_Security_Checklist.pdf)
