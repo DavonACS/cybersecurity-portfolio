@@ -184,3 +184,26 @@ An educational guide covering phishing, password security, multi-factor authenti
 A practical checklist covering account security, device protection, backups, and incident response preparedness.
 
 [View Small Business Security Checklist](sample-deliverables/CYBERTRX_Small_Business_Security_Checklist.pdf)
+
+
+---
+
+## CYBERTRX Services
+
+CYBERTRX is focused on helping small businesses strengthen their cybersecurity awareness and foundational security practices.
+
+### Current Service Areas
+
+- **Cybersecurity Awareness:** Educational resources and employee guidance on phishing, password security, MFA, and safe online practices.
+- **Security Documentation:** Assistance organizing basic security policies, procedures, and documentation.
+- **Account Security Guidance:** Practical recommendations for stronger passwords, MFA adoption, and account protection.
+- **Security Checklists:** Foundational security checklists to help small businesses identify areas that need attention.
+- **Linux Security Fundamentals:** Basic Linux permissions, user access, and security configuration support within appropriate project scopes.
+
+### Our Mission
+
+To help small organizations become more informed, prepared, and proactive about cybersecurity.
+
+**CYBERTRX — Securing Tomorrow's Digital World.**
+
+*CYBERTRX is continuing to develop its capabilities through professional certifications, hands-on labs, and practical cybersecurity projects.*
