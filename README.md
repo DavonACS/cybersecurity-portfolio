@@ -1,23 +1,30 @@
-Cybersecurity Portfolio
+# Welcome to My Cybersecurity Portfolio
 
-About Me
+## Building CYBERTRX | Cybersecurity Professional
 
-I am an aspiring cybersecurity professional developing practical skills in Linux, networking, security tools, and ethical hacking through hands-on labs and self-directed learning.
+Welcome! I'm a CompTIA Security+ certified cybersecurity professional building CYBERTRX, a cybersecurity services business focused on helping small businesses strengthen their security awareness and foundational security practices.
 
-I am building my skills using a mobile Linux environment and controlled lab exercises.
+### Certifications
+- CompTIA Security+
+- Google Cybersecurity Professional Certificate V2 — Coursera
 
-Skills I'm Developing
+### Hands-On Experience
+I'm developing practical cybersecurity skills through hands-on labs and documented projects, including:
 
-- Linux command-line fundamentals
-- Bash
-- Networking and TCP/IP
-- IP addresses and ports
-- HTTP and web servers
+- Linux security and file permissions
+- User accounts and access control
+- Network security fundamentals
 - Nmap network scanning
-- Security troubleshooting
-- Ethical hacking fundamentals
+- HTTP security headers
+- Security documentation and awareness resources
 
-Hands-On Projects
+### About CYBERTRX
+
+CYBERTRX is being developed with a mission to help small organizations become more informed, prepared, and proactive about cybersecurity.
+
+**Mission:** Securing Tomorrow's Digital World.
+
+I'm continuously expanding my technical knowledge, building practical experience, and developing resources to support my long-term goal of growing CYBERTRX into a cybersecurity services company.
 
 Project 1: Android Cybersecurity Lab
 
