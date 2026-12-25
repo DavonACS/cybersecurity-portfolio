@@ -347,3 +347,371 @@ Successfully implemented and validated Linux access controls in a simulated corp
 All planned security control tests passed.
 
 ---
+---
+
+## Lab 5 – Linux System Monitoring, Vulnerability Assessment & Incident Response
+
+### Objective
+
+Conduct a Linux system security assessment by examining operating system information, storage utilization, CPU and memory resources, hardware vulnerability status, and running processes. Perform a simulated incident response investigation involving process detection, analysis, termination, and verification.
+
+### Lab Environment
+
+- Platform: Oracle VirtualBox
+- Operating System: Kali GNU/Linux Rolling
+- OS Version: 2025.4
+- Kernel: 6.16.8+kali-amd64
+- Architecture: x86_64
+- Processor: AMD Ryzen 5 3600 6-Core Processor
+- Virtual CPUs: 4
+- RAM: 7.0 GiB
+- Virtual Disk: 30.8 GiB
+- Swap Space: 1.6 GiB
+- Lab Type: Controlled Cybersecurity Simulation
+- Completion Date: December 24, 2026
+
+### 1. Operating System Identification
+
+Created a dedicated lab directory and collected operating system and kernel information to establish a system security baseline.
+
+Commands used:
+
+- `mkdir -p ~/cybersecurity-labs/lab-5`
+- `cd ~/cybersecurity-labs/lab-5`
+- `pwd`
+- `uname -a`
+- `cat /etc/os-release`
+
+Results:
+
+- Successfully created and verified the lab directory.
+- Identified the Linux distribution and kernel version.
+- Confirmed 64-bit system architecture.
+- Established baseline operating system information.
+
+Security relevance: Operating system enumeration assists with vulnerability identification, asset inventory, and patch management.
+
+![Operating System Identification](./lab-5-system-information.webp)
+
+### 2. Disk Space and Storage Analysis
+
+Examined filesystem utilization and identified available storage devices and partitions.
+
+Commands used:
+
+- `df -h`
+- `lsblk`
+
+Results:
+
+| Storage Attribute | Result |
+|---|---|
+| Virtual Disk Capacity | 30.8 GiB |
+| Root Filesystem Size | 29 GiB |
+| Used Storage | 22 GiB |
+| Available Storage | 5.2 GiB |
+| Filesystem Utilization | 82% |
+| Swap Partition | 1.6 GiB |
+
+Security assessment:
+
+The primary filesystem was operating at 82% utilization. Continued monitoring is recommended to prevent storage exhaustion, service interruptions, and insufficient capacity for security logging.
+
+High disk utilization alone does not establish malicious activity.
+
+![Disk Space Analysis](./lab-5-disk-space-analysis.webp)
+
+### 3. CPU and System Load Analysis
+
+Collected processor specifications, virtualization information, hardware vulnerability status, and system load averages.
+
+Commands used:
+
+- `lscpu`
+- `uptime`
+
+Results:
+
+| CPU Attribute | Result |
+|---|---|
+| Processor | AMD Ryzen 5 3600 |
+| Virtual CPUs | 4 |
+| Architecture | x86_64 |
+| System Uptime | 1 hour, 59 minutes |
+| 1-Minute Load Average | 0.01 |
+| 5-Minute Load Average | 0.07 |
+| 15-Minute Load Average | 0.08 |
+
+Security assessment:
+
+System load averages were low relative to the number of available virtual CPUs. No significant CPU resource pressure was observed during this measurement.
+
+![CPU Analysis Part 1](./lab-5-cpu-memory-analysis-01.webp)
+
+![CPU Analysis Part 2](./lab-5-cpu-memory-analysis-02.webp)
+
+### 4. CPU Vulnerability Assessment
+
+During CPU enumeration, the operating system reported several hardware vulnerability and mitigation statuses.
+
+| Vulnerability | Reported Status |
+|---|---|
+| Meltdown | Not affected |
+| Spectre V1 | Mitigation reported |
+| Spectre V2 | Mitigation reported |
+| Retbleed | Mitigation reported |
+| Speculative Return Stack Overflow | Vulnerable |
+
+#### Security Finding: Speculative Return Stack Overflow (SRSO)
+
+- CVE Identifier: CVE-2023-20569
+- Detection Method: Linux CPU vulnerability enumeration
+- Detection Command: `lscpu`
+- Observed Status: `Vulnerable: Safe RET, no microcode`
+- Assessment Status: Further investigation required
+- Remediation Status: Not performed
+
+#### Vulnerability Description
+
+Speculative Return Stack Overflow is a CPU speculative execution vulnerability affecting certain AMD processors. Under specific conditions, it may allow unauthorized disclosure of sensitive information through a side-channel attack.
+
+#### Potential Security Impact
+
+- Unauthorized information disclosure
+- Potential exposure of privileged memory
+- Compromise of system confidentiality
+
+#### Recommended Remediation
+
+- Review AMD processor security advisories.
+- Verify available processor microcode updates.
+- Review host BIOS/UEFI firmware updates.
+- Apply applicable operating system and kernel security updates.
+- Review hypervisor security updates and configuration.
+- Reassess vulnerability status following remediation.
+
+#### Assessment Conclusion
+
+The guest operating system reported a potential CPU vulnerability. Host-level exposure and mitigation effectiveness require additional verification.
+
+No vulnerability exploitation was performed, and no evidence of compromise was established.
+
+Reference:
+
+https://nvd.nist.gov/vuln/detail/CVE-2023-20569
+
+### 5. Memory Utilization Analysis
+
+Examined available physical memory and swap utilization.
+
+Command used:
+
+- `free -h`
+
+Results:
+
+| Memory Attribute | Result |
+|---|---|
+| Total RAM | 7.0 GiB |
+| Used RAM | 1.1 GiB |
+| Free RAM | 5.1 GiB |
+| Available RAM | 6.0 GiB |
+| Buffer/Cache | 1.1 GiB |
+| Total Swap | 1.6 GiB |
+| Swap Used | 0 bytes |
+
+Security assessment:
+
+The system demonstrated sufficient available memory with no swap usage. No significant memory pressure was observed at the time of assessment.
+
+![Memory Utilization](./lab-5-memory-usage.webp)
+
+### 6. Process Baseline Assessment
+
+Examined running Linux processes to identify expected system activity.
+
+Command used:
+
+`ps aux | head -n 15`
+
+Identified processes included:
+
+- `/sbin/init`
+- `kthreadd`
+- `kworker`
+- `ksoftirqd`
+- `rcu_preempt`
+
+Security assessment:
+
+The displayed processes were consistent with normal Linux system and kernel operations. No obvious suspicious activity was identified within the limited process sample.
+
+![Process Baseline](./lab-5-process-baseline.webp)
+
+### 7. Simulated Threat Detection
+
+Created a harmless background process to simulate an unfamiliar process requiring investigation.
+
+Commands used:
+
+- `sleep 3600 &`
+- `ps aux | grep sleep`
+
+Detection results:
+
+| Attribute | Result |
+|---|---|
+| Process ID | 67449 |
+| Process Owner | haxxedup |
+| Command | sleep 3600 |
+| CPU Usage | 0.0% |
+| Memory Usage | 0.0% |
+| Start Time | 21:04 |
+| Background Job | 1 |
+
+Successfully identified the simulated process and distinguished it from the grep search process.
+
+![Simulated Threat Detection](./lab-5-process-detection.webp)
+
+### 8. Process Investigation
+
+Investigated the identified process to determine its ownership, parent process, executable location, and working directory.
+
+Commands used:
+
+- `ps -fp 67449`
+- `ls -l /proc/67449/exe`
+- `ls -l /proc/67449/cwd`
+
+Investigation results:
+
+| Attribute | Result |
+|---|---|
+| Process ID | 67449 |
+| Parent Process ID | 48088 |
+| Process Owner | haxxedup |
+| Executable | /usr/bin/sleep |
+| Working Directory | /home/haxxedup/cybersecurity-labs/lab-5 |
+| Root Privileges | No |
+
+Security assessment:
+
+The process was running under a standard user account and originated from a standard Linux executable directory. Its behavior was consistent with the controlled simulation.
+
+![Process Investigation](./lab-5-process-investigation.webp)
+
+### 9. Process Termination and Verification
+
+Performed controlled remediation by terminating the identified test process and verifying that it was no longer running.
+
+Commands used:
+
+- `ps -fp 67449`
+- `kill 67449`
+- `ps -p 67449`
+- `ps aux | grep '[s]leep'`
+
+Results:
+
+- Verified the identity of the target process before termination.
+- Successfully sent the SIGTERM signal.
+- Confirmed process termination.
+- Verified that PID 67449 was no longer active.
+- Confirmed no remaining matching sleep processes.
+
+![Process Termination and Verification](./lab-5-process-termination.webp)
+
+### 10. Simulated Incident Response Report
+
+| Incident Attribute | Details |
+|---|---|
+| Incident ID | LAB5-IR-001 |
+| Incident Type | Simulated Suspicious Process |
+| Classification | Controlled Security Exercise |
+| Actual Threat Level | Benign |
+| Affected System | Kali Linux Virtual Machine |
+| Target Process | sleep 3600 |
+| Process ID | 67449 |
+| Detection Method | Linux Process Enumeration |
+| Response Action | Controlled Process Termination |
+| Verification | Successful |
+| Incident Status | Closed |
+
+#### Executive Summary
+
+A controlled cybersecurity exercise was conducted to demonstrate the detection, investigation, and remediation of an unfamiliar Linux background process.
+
+The process was identified through command-line enumeration. Evidence was collected to establish its ownership, parent process ID, executable location, and working directory before termination.
+
+The process was successfully terminated, and subsequent verification confirmed that it was no longer running.
+
+#### Incident Response Workflow
+
+1. Preparation: Established a system and process baseline.
+2. Detection: Identified the simulated background process.
+3. Analysis: Examined process ownership and execution details.
+4. Response: Terminated the verified test process.
+5. Verification: Confirmed successful termination.
+6. Documentation: Recorded evidence, findings, and response actions.
+
+#### Lessons Learned
+
+- Establish system baselines before investigating abnormal activity.
+- Verify process identity before taking remediation action.
+- Examine process ownership and executable locations.
+- Collect relevant evidence before terminating processes.
+- Verify that remediation actions were successful.
+- Document security findings and recommended corrective actions.
+
+### Tools and Commands Used
+
+| Command | Purpose |
+|---|---|
+| mkdir | Create directories |
+| cd | Navigate directories |
+| pwd | Verify current directory |
+| uname | Identify kernel and system information |
+| cat | Display file contents |
+| df | Examine filesystem utilization |
+| lsblk | Identify storage devices and partitions |
+| lscpu | Examine CPU and vulnerability information |
+| uptime | Examine system uptime and load averages |
+| free | Examine memory utilization |
+| ps | Enumerate running processes |
+| head | Limit displayed output |
+| grep | Filter command output |
+| sleep | Create a harmless test process |
+| ls -l | Examine file and symbolic link information |
+| kill | Send a signal to a process |
+| clear | Clear terminal output |
+
+### Skills Demonstrated
+
+- Linux System Administration
+- System Enumeration
+- Security Baseline Assessment
+- Disk and Memory Monitoring
+- CPU Vulnerability Identification
+- Vulnerability Assessment and Remediation Planning
+- Process Enumeration and Analysis
+- Threat Detection Simulation
+- Incident Response
+- Evidence Collection
+- Remediation Verification
+- Technical Security Documentation
+
+### Conclusion
+
+Successfully completed a Linux system monitoring and security assessment within a controlled virtual environment.
+
+Demonstrated the ability to collect and interpret system information, identify potential security risks, investigate running processes, execute controlled remediation, and verify incident resolution.
+
+This lab strengthened practical skills applicable to SOC operations, endpoint security monitoring, vulnerability management, and incident response.
+
+### Ethical Disclaimer
+
+All activities were performed within a personally controlled virtual laboratory environment for educational purposes. No real malware was deployed, no vulnerability was exploited, and no unauthorized systems were accessed.
+
+**Lab Status: Completed**
+
+---
