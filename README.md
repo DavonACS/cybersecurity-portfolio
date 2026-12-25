@@ -349,11 +349,15 @@ All planned security control tests passed.
 ---
 ---
 
+---
+
 ## Lab 5 – Linux System Monitoring, Vulnerability Assessment & Incident Response
 
 ### Objective
 
-Conduct a Linux system security assessment by examining operating system information, storage utilization, CPU and memory resources, hardware vulnerability status, and running processes. Perform a simulated incident response investigation involving process detection, analysis, termination, and verification.
+Conduct a Linux system security assessment by examining operating system information, storage utilization, CPU and memory resources, hardware vulnerability status, and running processes.
+
+Perform a simulated incident response investigation involving process detection, analysis, termination, and verification.
 
 ### Lab Environment
 
@@ -374,7 +378,7 @@ Conduct a Linux system security assessment by examining operating system informa
 
 Created a dedicated lab directory and collected operating system and kernel information to establish a system security baseline.
 
-Commands used:
+**Commands Used:**
 
 - `mkdir -p ~/cybersecurity-labs/lab-5`
 - `cd ~/cybersecurity-labs/lab-5`
@@ -382,27 +386,29 @@ Commands used:
 - `uname -a`
 - `cat /etc/os-release`
 
-Results:
+**Results:**
 
 - Successfully created and verified the lab directory.
 - Identified the Linux distribution and kernel version.
 - Confirmed 64-bit system architecture.
 - Established baseline operating system information.
 
-Security relevance: Operating system enumeration assists with vulnerability identification, asset inventory, and patch management.
+**Security Relevance:**
 
-![Operating System Identification](./lab-5-system-information.webp)
+Operating system enumeration assists with vulnerability identification, asset inventory, and patch management.
+
+![Operating System Identification](./lab-5-system-information.png)
 
 ### 2. Disk Space and Storage Analysis
 
 Examined filesystem utilization and identified available storage devices and partitions.
 
-Commands used:
+**Commands Used:**
 
 - `df -h`
 - `lsblk`
 
-Results:
+**Results:**
 
 | Storage Attribute | Result |
 |---|---|
@@ -413,24 +419,24 @@ Results:
 | Filesystem Utilization | 82% |
 | Swap Partition | 1.6 GiB |
 
-Security assessment:
+**Security Assessment:**
 
 The primary filesystem was operating at 82% utilization. Continued monitoring is recommended to prevent storage exhaustion, service interruptions, and insufficient capacity for security logging.
 
 High disk utilization alone does not establish malicious activity.
 
-![Disk Space Analysis](./lab-5-disk-space-analysis.webp)
+![Disk Space Analysis](./lab-5-disk-space-analysis.png)
 
 ### 3. CPU and System Load Analysis
 
 Collected processor specifications, virtualization information, hardware vulnerability status, and system load averages.
 
-Commands used:
+**Commands Used:**
 
 - `lscpu`
 - `uptime`
 
-Results:
+**Results:**
 
 | CPU Attribute | Result |
 |---|---|
@@ -442,13 +448,13 @@ Results:
 | 5-Minute Load Average | 0.07 |
 | 15-Minute Load Average | 0.08 |
 
-Security assessment:
+**Security Assessment:**
 
 System load averages were low relative to the number of available virtual CPUs. No significant CPU resource pressure was observed during this measurement.
 
-![CPU Analysis Part 1](./lab-5-cpu-memory-analysis-01.webp)
+![CPU Analysis Part 1](./lab-5-cpu-memory-analysis-01.png)
 
-![CPU Analysis Part 2](./lab-5-cpu-memory-analysis-02.webp)
+![CPU Analysis Part 2](./lab-5-cpu-memory-analysis-02.png)
 
 ### 4. CPU Vulnerability Assessment
 
@@ -464,12 +470,12 @@ During CPU enumeration, the operating system reported several hardware vulnerabi
 
 #### Security Finding: Speculative Return Stack Overflow (SRSO)
 
-- CVE Identifier: CVE-2023-20569
-- Detection Method: Linux CPU vulnerability enumeration
-- Detection Command: `lscpu`
-- Observed Status: `Vulnerable: Safe RET, no microcode`
-- Assessment Status: Further investigation required
-- Remediation Status: Not performed
+- **CVE Identifier:** CVE-2023-20569
+- **Detection Method:** Linux CPU vulnerability enumeration
+- **Detection Command:** `lscpu`
+- **Observed Status:** `Vulnerable: Safe RET, no microcode`
+- **Assessment Status:** Further investigation required
+- **Remediation Status:** Not performed
 
 #### Vulnerability Description
 
@@ -496,19 +502,19 @@ The guest operating system reported a potential CPU vulnerability. Host-level ex
 
 No vulnerability exploitation was performed, and no evidence of compromise was established.
 
-Reference:
+**Reference:**
 
-https://nvd.nist.gov/vuln/detail/CVE-2023-20569
+[NIST National Vulnerability Database – CVE-2023-20569](https://nvd.nist.gov/vuln/detail/CVE-2023-20569)
 
 ### 5. Memory Utilization Analysis
 
-Examined available physical memory and swap utilization.
+Examined available system memory and swap utilization.
 
-Command used:
+**Command Used:**
 
-- `free -h`
+`free -h`
 
-Results:
+**Results:**
 
 | Memory Attribute | Result |
 |---|---|
@@ -520,21 +526,21 @@ Results:
 | Total Swap | 1.6 GiB |
 | Swap Used | 0 bytes |
 
-Security assessment:
+**Security Assessment:**
 
 The system demonstrated sufficient available memory with no swap usage. No significant memory pressure was observed at the time of assessment.
 
-![Memory Utilization](./lab-5-memory-usage.webp)
+![Memory Utilization](./lab-5-memory-usage.png)
 
 ### 6. Process Baseline Assessment
 
-Examined running Linux processes to identify expected system activity.
+Examined a sample of running Linux processes to identify expected system activity.
 
-Command used:
+**Command Used:**
 
 `ps aux | head -n 15`
 
-Identified processes included:
+**Identified Processes:**
 
 - `/sbin/init`
 - `kthreadd`
@@ -542,22 +548,22 @@ Identified processes included:
 - `ksoftirqd`
 - `rcu_preempt`
 
-Security assessment:
+**Security Assessment:**
 
 The displayed processes were consistent with normal Linux system and kernel operations. No obvious suspicious activity was identified within the limited process sample.
 
-![Process Baseline](./lab-5-process-baseline.webp)
+![Process Baseline](./lab-5-process-baseline.png)
 
 ### 7. Simulated Threat Detection
 
 Created a harmless background process to simulate an unfamiliar process requiring investigation.
 
-Commands used:
+**Commands Used:**
 
 - `sleep 3600 &`
 - `ps aux | grep sleep`
 
-Detection results:
+**Detection Results:**
 
 | Attribute | Result |
 |---|---|
@@ -571,19 +577,19 @@ Detection results:
 
 Successfully identified the simulated process and distinguished it from the grep search process.
 
-![Simulated Threat Detection](./lab-5-process-detection.webp)
+![Simulated Threat Detection](./lab-5-process-detection.png)
 
 ### 8. Process Investigation
 
 Investigated the identified process to determine its ownership, parent process, executable location, and working directory.
 
-Commands used:
+**Commands Used:**
 
 - `ps -fp 67449`
 - `ls -l /proc/67449/exe`
 - `ls -l /proc/67449/cwd`
 
-Investigation results:
+**Investigation Results:**
 
 | Attribute | Result |
 |---|---|
@@ -594,24 +600,24 @@ Investigation results:
 | Working Directory | /home/haxxedup/cybersecurity-labs/lab-5 |
 | Root Privileges | No |
 
-Security assessment:
+**Security Assessment:**
 
 The process was running under a standard user account and originated from a standard Linux executable directory. Its behavior was consistent with the controlled simulation.
 
-![Process Investigation](./lab-5-process-investigation.webp)
+![Process Investigation](./lab-5-process-investigation.png)
 
 ### 9. Process Termination and Verification
 
 Performed controlled remediation by terminating the identified test process and verifying that it was no longer running.
 
-Commands used:
+**Commands Used:**
 
 - `ps -fp 67449`
 - `kill 67449`
 - `ps -p 67449`
 - `ps aux | grep '[s]leep'`
 
-Results:
+**Results:**
 
 - Verified the identity of the target process before termination.
 - Successfully sent the SIGTERM signal.
@@ -619,7 +625,7 @@ Results:
 - Verified that PID 67449 was no longer active.
 - Confirmed no remaining matching sleep processes.
 
-![Process Termination and Verification](./lab-5-process-termination.webp)
+![Process Termination and Verification](./lab-5-process-termination.png)
 
 ### 10. Simulated Incident Response Report
 
