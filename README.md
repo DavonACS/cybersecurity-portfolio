@@ -214,3 +214,136 @@ To help small organizations become more informed, prepared, and proactive about 
 **CYBERTRX — Securing Tomorrow's Digital World.**
 
 *CYBERTRX is continuing to develop its capabilities through professional certifications, hands-on labs, and practical cybersecurity projects.*
+
+---
+
+## Lab 4 – Linux File Ownership and Access Control
+
+**Status:** Completed  
+**Date:** December 24, 2026  
+**Environment:** Kali Linux 2025.4 | Oracle VirtualBox
+
+### Objective
+
+Implement and validate Linux file permissions, user and group management, group-based access control, and access revocation in a simulated corporate cybersecurity environment.
+
+### Tools and Technologies
+
+- Kali Linux
+- Oracle VirtualBox
+- Linux Terminal
+- Bash and Zsh
+- Linux Discretionary Access Control (DAC)
+- Identity and Access Management (IAM)
+
+### Tasks Completed
+
+- Verified the Kali Linux virtual machine environment.
+- Created a dedicated cybersecurity lab directory.
+- Created a simulated confidential CYBERTRX document.
+- Identified overly permissive file permissions.
+- Restricted file permissions from 664 to 600.
+- Created a security group named cybersec.
+- Created a test user named analyst1.
+- Assigned the analyst to the cybersecurity group.
+- Verified that unauthorized read access was denied.
+- Changed file group ownership to cybersec.
+- Configured permissions to 640 for authorized read-only access.
+- Verified that unauthorized file modification was prevented.
+- Removed the analyst from the security group.
+- Confirmed access revocation and continued owner access.
+
+### Linux Commands Practiced
+
+| Command | Purpose |
+|---|---|
+| mkdir | Create directories |
+| cd | Navigate directories |
+| pwd | Verify working directory |
+| echo | Output text |
+| cat | Read file contents |
+| ls -l | Inspect permissions and ownership |
+| chmod | Modify file permissions |
+| sudo | Execute commands with elevated privileges |
+| groupadd | Create security groups |
+| useradd | Create user accounts |
+| usermod | Modify user accounts and group membership |
+| id | Verify user identity and group membership |
+| getent | Retrieve system database entries |
+| chgrp | Modify group ownership |
+| sudo -u | Execute commands as another user |
+| bash -c | Execute a Bash command string |
+| gpasswd -d | Remove a user from a group |
+
+### Security Findings
+
+The confidential file initially had permissions of 664, allowing read access to other users who could reach the file.
+
+Permissions were restricted to 600 to limit ordinary access to the file owner.
+
+Group ownership was subsequently assigned to cybersec, and permissions were changed to 640 to provide authorized read-only access.
+
+Testing confirmed that the analyst could read the file when authorized but could not modify its contents. After group membership was revoked, a new access attempt was successfully denied.
+
+### Security Control Validation
+
+| Security Test | Result |
+|---|---|
+| File permission hardening | PASS |
+| User and group creation | PASS |
+| Unauthorized read prevention | PASS |
+| Authorized group read access | PASS |
+| Unauthorized modification prevention | PASS |
+| Data integrity verification | PASS |
+| Access revocation | PASS |
+| Continued owner access | PASS |
+
+### Cybersecurity Concepts Demonstrated
+
+- Principle of Least Privilege (PoLP)
+- Identity and Access Management (IAM)
+- Discretionary Access Control (DAC)
+- Group-Based Access Control
+- Data Confidentiality
+- Data Integrity
+- Security Hardening
+- Employee Offboarding
+- Security Control Validation
+
+### Screenshots
+
+#### Kali Linux Environment Verification
+
+![Kali Linux Environment](lab-07-vm-environment-verification.png)
+
+#### File Permission Hardening
+
+![Permission Hardening](lab-file-access-control-01-permission-hardening.png)
+
+#### User and Group Management
+
+![User and Group Management](lab-file-access-control-02-user-group-management.png)
+
+#### Unauthorized Access Denied
+
+![Unauthorized Access Denied](lab-file-access-control-03-unauthorized-access-denied.png)
+
+#### Authorized Group Access
+
+![Authorized Group Access](lab-file-access-control-04-authorized-group-access.png)
+
+#### Unauthorized Modification Denied
+
+![Unauthorized Modification Denied](lab-file-access-control-05-unauthorized-modification-denied.png)
+
+#### Access Revocation
+
+![Access Revocation](lab-file-access-control-06-access-revocation.png)
+
+### Conclusion
+
+Successfully implemented and validated Linux access controls in a simulated corporate environment. This lab demonstrated the ability to manage user identities, configure secure file permissions, enforce least privilege, prevent unauthorized modifications, and revoke access when permissions are no longer required.
+
+All planned security control tests passed.
+
+---
