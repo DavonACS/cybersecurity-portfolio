@@ -721,3 +721,397 @@ All activities were performed within a personally controlled virtual laboratory 
 **Lab Status: Completed**
 
 ---
+---
+
+# Lab 6 – Network Security Monitoring and Incident Response
+
+## Project Overview
+
+This lab demonstrates a simulated cybersecurity incident investigation using Kali Linux in a VirtualBox environment.
+
+The investigation involved establishing a system baseline, detecting a network service, investigating running processes, analyzing HTTP traffic, performing incident containment, and verifying digital evidence integrity using SHA-256 hashing.
+
+## Lab Environment
+
+- Operating System: Kali Linux
+- Virtualization Platform: VirtualBox
+- Shell: Zsh
+- HTTP Server: Python 3.13.9
+- Target Address: 127.0.0.1
+- Target Port: 8086
+- Investigation Date: December 26, 2026
+- Environment: Authorized and controlled local simulation
+
+## Lab Objectives
+
+- Establish a network security baseline.
+- Detect active network services.
+- Investigate process ownership and execution paths.
+- Analyze HTTP responses and server logs.
+- Identify potential security risks.
+- Perform incident containment.
+- Collect and preserve digital evidence.
+- Verify evidence integrity using SHA-256.
+
+## Tools and Commands Used
+
+| Command | Purpose |
+|---|---|
+| pwd | Display current working directory |
+| mkdir | Create directories |
+| ls | List files and directories |
+| ss | Inspect network sockets |
+| ps | Investigate running processes |
+| python3 | Launch a controlled HTTP service |
+| curl | Generate HTTP requests |
+| cat | Display file contents |
+| grep | Filter security logs |
+| tr | Translate characters |
+| tee | Display and save command output |
+| kill | Send a process termination signal |
+| date | Record investigation timestamps |
+| sha256sum | Generate and verify evidence hashes |
+
+## Step 1 – System Baseline
+
+Established a baseline of the Kali Linux virtual machine before introducing the simulated network service.
+
+### Findings
+
+- Loopback address: 127.0.0.1
+- Virtual machine network address: 10.0.2.15
+- Disk utilization: 82%
+- Available disk space: approximately 5.2 GB
+- No listening TCP sockets detected.
+
+Baseline results were preserved in:
+
+`evidence/baseline.txt`
+
+### Screenshot
+
+![System Baseline](lab-6-01-baseline.png)
+
+## Step 2 – Network Service Detection
+
+Launched a controlled Python HTTP server bound exclusively to the loopback interface.
+
+Command:
+
+```bash
+python3 -u -m http.server 8086 --bind 127.0.0.1 --directory www
+```
+
+Detected the listening service using:
+
+```bash
+ss -lntp | grep ':8086'
+```
+
+### Findings
+
+- Application: Python3
+- Protocol: TCP
+- Port: 8086
+- Bind address: 127.0.0.1
+- Original PID: 15447
+- PID after system restart: 2400
+- Service status: LISTEN
+
+The service was restarted following a system reboot. The updated process ID and listener information were recorded.
+
+### Screenshot
+
+![Network Service Detection](lab-6-02-service-detection.png)
+
+## Step 3 – Process Investigation
+
+Investigated the detected process to determine its ownership, executable location, working directory, and command-line arguments.
+
+Commands:
+
+```bash
+ps -fp "$LAB_PID"
+
+ls -l "/proc/$LAB_PID/exe" "/proc/$LAB_PID/cwd"
+
+tr '\0' ' ' < "/proc/$LAB_PID/cmdline"
+```
+
+### Findings
+
+| Attribute | Result |
+|---|---|
+| Process ID | 2400 |
+| Parent Process ID | 1477 |
+| Process Owner | haxxedup |
+| Executable | /usr/bin/python3.13 |
+| Working Directory | /home/haxxedup/cybersecurity-labs/lab-6 |
+| Process Start Time | 19:23 |
+| Terminal | pts/0 |
+| CPU Utilization | 0% |
+
+The executable location and command-line arguments were consistent with the authorized HTTP server simulation.
+
+### Screenshot
+
+![Process Investigation](lab-6-03-process-investigation.png)
+
+## Step 4 – HTTP Traffic and Log Analysis
+
+Generated successful and unsuccessful HTTP requests to evaluate server behavior and analyze recorded network activity.
+
+Commands:
+
+```bash
+curl -i http://127.0.0.1:8086/
+
+curl -i http://127.0.0.1:8086/missing.txt
+
+cat evidence/http.log
+
+grep -E 'GET|404' evidence/http.log
+```
+
+### HTTP Response Findings
+
+| Attribute | Successful Request | Failed Request |
+|---|---|---|
+| Resource | / | /missing.txt |
+| Status Code | 200 | 404 |
+| Response Size | 30 bytes | 335 bytes |
+| Source IP | 127.0.0.1 | 127.0.0.1 |
+| Local Time | 19:44:11 | 19:50:09 |
+| Outcome | Successful | File Not Found |
+
+### Actual Server Logs
+
+```text
+127.0.0.1 - - [26/Dec/2026 19:44:11] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 19:50:09] code 404, message File not found
+127.0.0.1 - - [26/Dec/2026 19:50:09] "GET /missing.txt HTTP/1.1" 404 -
+```
+
+Log filtering successfully identified three relevant entries.
+
+The 404 response was intentionally generated and did not independently indicate malicious activity.
+
+### Screenshots
+
+![HTTP Response Analysis](lab-6-04-http-analysis.png)
+
+![HTTP Log Analysis](lab-6-04-http-log-analysis.png)
+
+## Step 5 – Incident Containment
+
+Simulated the containment of an unauthorized network service by verifying its identity, terminating the process, and independently validating the results.
+
+Commands:
+
+```bash
+ps -fp "$LAB_PID"
+
+kill "$LAB_PID"
+
+ps -p "$LAB_PID"
+
+ss -lntp | grep ':8086'
+
+curl --max-time 3 -i http://127.0.0.1:8086/
+
+ss -lntp | tee evidence/post-containment.txt
+```
+
+### Containment Results
+
+| Verification Method | Result |
+|---|---|
+| Process termination | Successful |
+| PID 2400 verification | No longer running |
+| Port 8086 verification | No listener detected |
+| HTTP accessibility | Connection failed |
+| TCP listening baseline restoration | Verified |
+
+### Actual Connection Test
+
+```text
+curl: (7) Failed to connect to 127.0.0.1 port 8086 after 0 ms: Could not connect to server
+```
+
+The simulated service was successfully contained.
+
+### Screenshot
+
+![Incident Containment](lab-6-05-containment.png)
+
+## Step 6 – Digital Evidence Preservation and Integrity Verification
+
+Recorded the investigation timestamp and generated SHA-256 hashes for all collected evidence files.
+
+Commands:
+
+```bash
+date -Is | tee evidence/completed-at.txt
+
+sha256sum evidence/*.txt evidence/http.log > evidence/SHA256SUMS
+
+cat evidence/SHA256SUMS
+
+sha256sum -c evidence/SHA256SUMS
+```
+
+### Recorded Completion Timestamp
+
+```text
+2026-12-26T20:46:35-05:00
+```
+
+### Evidence Integrity Results
+
+| Evidence File | Verification |
+|---|---|
+| baseline.txt | PASS |
+| command-line.txt | PASS |
+| completed-at.txt | PASS |
+| http-missing.txt | PASS |
+| http-sucess.txt | PASS |
+| listener.txt | PASS |
+| post-containment.txt | PASS |
+| process-paths.txt | PASS |
+| process.txt | PASS |
+| service-pid.txt | PASS |
+| http.log | PASS |
+
+Total evidence files verified: 11
+
+Integrity verification success rate: 100%
+
+### Baseline Comparison
+
+The baseline and post-containment evidence files produced identical SHA-256 hashes:
+
+```text
+14f4ea5bdea2bd6f8d856ec28619243555e53de100d4bca155a751876e97a843
+```
+
+This provides strong evidence that both files contained identical data and that the recorded TCP listening state returned to its original baseline.
+
+### Screenshot
+
+![Evidence Integrity Verification](lab-6-06-evidence-integrity.png)
+
+## Security and Vulnerability Assessment
+
+### Finding 1 – Server Version Information Disclosure
+
+- Severity: Informational
+- Observed Header: SimpleHTTP/0.6 Python/3.13.9
+- Risk: Software version disclosure could assist vulnerability research and reconnaissance.
+- Recommendation: Minimize unnecessary software version disclosure in production environments.
+
+### Finding 2 – Unencrypted HTTP Communication
+
+- Severity: Informational in this lab
+- Potential Production Risk: Exposure of sensitive information transmitted without encryption.
+- Recommendation: Use HTTPS and appropriate TLS configurations for production services.
+
+### Finding 3 – Potential Unauthorized Network Service
+
+- Severity: Simulated security finding
+- Observed Service: Python HTTP server on TCP port 8086.
+- Potential Risk: Unauthorized services may increase a system's attack surface.
+- Recommendation: Maintain an approved service inventory and investigate unexpected listening ports.
+
+No actual exploitation or unauthorized external access was observed. The service was intentionally launched and restricted to localhost.
+
+## Incident Response Report
+
+| Incident Attribute | Details |
+|---|---|
+| Incident ID | LAB-006 |
+| Classification | Simulated Unauthorized Network Service |
+| Environment | Kali Linux Virtual Machine |
+| Investigation Date | December 26, 2026 |
+| Affected Port | TCP 8086 |
+| Investigated Process | Python3 HTTP Server |
+| Process ID | 2400 |
+| Source Address | 127.0.0.1 |
+| Actual Malicious Activity | None observed |
+| Containment Status | Successful |
+| Evidence Integrity | 11/11 verified |
+| Incident Status | Closed – Simulation Complete |
+
+### Executive Summary
+
+A controlled network service was introduced into a Kali Linux virtual machine to simulate the detection and investigation of an unauthorized service.
+
+The investigation identified the listening port, associated process, process ownership, executable location, and HTTP activity.
+
+The service was successfully terminated, and containment was independently verified through process inspection, socket inspection, and HTTP connection testing.
+
+All 11 collected evidence files passed SHA-256 integrity verification. The original recorded TCP listening state was restored.
+
+### Incident Response Timeline
+
+| Local Time | Activity |
+|---|---|
+| 18:45 | System baseline recorded |
+| 19:23 | HTTP service restarted |
+| 19:32 | Executable and working directory investigated |
+| 19:44:11 | Successful HTTP request recorded |
+| 19:50:09 | Failed HTTP request recorded |
+| By 20:39 | Containment verified |
+| 20:46:35 | Completion timestamp recorded |
+| By 21:09 | Evidence integrity verification confirmed |
+
+All times are Eastern Standard Time.
+
+### Remediation Recommendations
+
+- Regularly monitor listening network ports.
+- Maintain an inventory of authorized services.
+- Investigate unexpected processes and executable paths.
+- Restrict unnecessary network exposure.
+- Apply least privilege principles.
+- Use encrypted communication where appropriate.
+- Centralize and monitor security logs.
+- Preserve incident evidence and trusted reference hashes.
+- Verify containment using multiple independent methods.
+
+## Skills Demonstrated
+
+- Linux System Administration
+- Network Security Monitoring
+- Network Service Enumeration
+- Process Investigation
+- HTTP Traffic Analysis
+- Security Log Analysis
+- Threat Assessment
+- Incident Response
+- Incident Containment
+- Digital Forensics Fundamentals
+- Cryptographic Hashing
+- Evidence Integrity Verification
+- Technical Troubleshooting
+- Security Documentation
+
+## Lessons Learned
+
+- Process IDs can change following service restarts.
+- Process identity should be verified before termination.
+- HTTP 404 responses do not automatically indicate malicious activity.
+- Source IP addresses identify where network requests originate.
+- Successful containment requires independent verification.
+- SHA-256 hashes are determined by file contents rather than filenames or timestamps.
+- Hash verification detects changes relative to a trusted reference.
+- Manually executing Linux commands improves command familiarity and troubleshooting skills.
+
+## Conclusion
+
+Successfully completed an end-to-end simulated cybersecurity incident investigation, demonstrating practical skills applicable to SOC operations, incident response, Linux security monitoring, and digital forensics.
+
+All six investigation stages were completed, the simulated network service was successfully contained, and all 11 evidence files passed integrity verification.
+
+**Lab Status: COMPLETE**
+
+---
